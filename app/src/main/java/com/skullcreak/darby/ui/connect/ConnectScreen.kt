@@ -1,5 +1,6 @@
 package com.skullcreak.darby.ui.connect
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -48,6 +49,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -56,6 +59,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.skullcreak.darby.R
 import com.skullcreak.darby.data.network.CertificateInfo
 
 @Composable
@@ -91,14 +95,13 @@ fun ConnectScreen(
         ) {
             Surface(
                 shape = RoundedCornerShape(16.dp),
-                color = MaterialTheme.colorScheme.primaryContainer,
-                modifier = Modifier.size(56.dp)
+                color = Color(0xFF0F172A),
+                modifier = Modifier.size(60.dp)
             ) {
-                Icon(
-                    imageVector = Icons.Outlined.Security,
-                    contentDescription = "Darby",
-                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                    modifier = Modifier.padding(14.dp)
+                Image(
+                    painter = painterResource(id = R.drawable.ic_gotabot_logo),
+                    contentDescription = "Gotabot",
+                    modifier = Modifier.padding(10.dp)
                 )
             }
 

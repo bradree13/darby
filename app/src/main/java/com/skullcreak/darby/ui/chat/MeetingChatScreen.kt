@@ -189,7 +189,7 @@ fun MeetingChatScreen(
             title = { Text("Microphone Access Needed") },
             text = {
                 Text(
-                    "Darby uses your phone's microphone for Android native voice-to-text dictation in team meetings. You can grant Microphone permission in App Settings."
+                    "Gotabot uses your phone's microphone for Android native voice-to-text dictation in team meetings. You can grant Microphone permission in App Settings."
                 )
             },
             confirmButton = {

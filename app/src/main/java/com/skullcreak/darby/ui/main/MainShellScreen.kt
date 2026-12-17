@@ -1,5 +1,6 @@
 package com.skullcreak.darby.ui.main
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -42,10 +43,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.skullcreak.darby.R
 import com.skullcreak.darby.data.model.AgentDto
 import com.skullcreak.darby.data.model.TeamDto
 import com.skullcreak.darby.ui.theme.StatusConnected
@@ -95,6 +98,12 @@ fun MainShellScreen(
                             verticalAlignment = Alignment.CenterVertically,
                             modifier = Modifier.padding(horizontal = 6.dp, vertical = 6.dp)
                         ) {
+                            Image(
+                                painter = painterResource(id = R.drawable.ic_gotabot_logo),
+                                contentDescription = "Gotabot",
+                                modifier = Modifier.size(26.dp)
+                            )
+                            Spacer(modifier = Modifier.width(8.dp))
                             val dotColor = when (uiState.connectivity) {
                                 ServerConnectivity.CONNECTED -> StatusConnected
                                 ServerConnectivity.CONNECTING -> StatusConnecting
@@ -108,7 +117,7 @@ fun MainShellScreen(
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
-                                text = activeTeam?.name ?: "Darby",
+                                text = activeTeam?.name ?: "Gotabot",
                                 style = MaterialTheme.typography.titleLarge,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis

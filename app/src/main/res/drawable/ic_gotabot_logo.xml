@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="72"
+    android:viewportHeight="72">
+
+    <!-- Antenna stem -->
+    <path
+        android:fillColor="#94A3B8"
+        android:pathData="M34,11h4v10h-4z" />
+
+    <!-- Antenna tip -->
+    <path
+        android:fillColor="#EF4444"
+        android:pathData="M36,5a4.5,4.5 0,1 0,0 9a4.5,4.5 0,1 0,0 -9z" />
+    <path
+        android:fillColor="#FCA5A5"
+        android:pathData="M34.5,7a1.5,1.5 0,1 0,0 3a1.5,1.5 0,1 0,0 -3z" />
+
+    <!-- Left and right ear bolts -->
+    <path
+        android:fillColor="#EF4444"
+        android:pathData="M6,33h5v16h-5a3,3 0,0 1,-3 -3v-10a3,3 0,0 1,3 -3z" />
+    <path
+        android:fillColor="#EF4444"
+        android:pathData="M61,33h5a3,3 0,0 1,3 3v10a3,3 0,0 1,-3 3h-5v-16z" />
+
+    <!-- Robot head -->
+    <path
+        android:fillColor="#CBD5E1"
+        android:pathData="M19,19h34a8,8 0,0 1,8 8v28a8,8 0,0 1,-8 8h-34a8,8 0,0 1,-8 -8v-28a8,8 0,0 1,8 -8z" />
+    <path
+        android:fillColor="#E2E8F0"
+        android:pathData="M19,19h34a8,8 0,0 1,8 8v4h-50v-4a8,8 0,0 1,8 -8z" />
+
+    <!-- Dark face visor -->
+    <path
+        android:fillColor="#1E293B"
+        android:pathData="M20,27h32a4,4 0,0 1,4 4v12a4,4 0,0 1,-4 4h-32a4,4 0,0 1,-4 -4v-12a4,4 0,0 1,4 -4z" />
+
+    <!-- Glowing eyes -->
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M26,32.5a4.5,4.5 0,1 0,0 9a4.5,4.5 0,1 0,0 -9z" />
+    <path
+        android:fillColor="#E0F2FE"
+        android:pathData="M24.8,34a1.5,1.5 0,1 0,0 3a1.5,1.5 0,1 0,0 -3z" />
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M46,32.5a4.5,4.5 0,1 0,0 9a4.5,4.5 0,1 0,0 -9z" />
+    <path
+        android:fillColor="#E0F2FE"
+        android:pathData="M44.8,34a1.5,1.5 0,1 0,0 3a1.5,1.5 0,1 0,0 -3z" />
+
+    <!-- Segmented mouth plate -->
+    <path
+        android:fillColor="#334155"
+        android:pathData="M23,50h26a3,3 0,0 1,3 3v3a3,3 0,0 1,-3 3h-26a3,3 0,0 1,-3 -3v-3a3,3 0,0 1,3 -3z" />
+    <path
+        android:fillColor="#F8FAFC"
+        android:pathData="M24,52h4v5h-4zM31,52h4v5h-4zM37,52h4v5h-4zM44,52h4v5h-4z" />
+</vector>

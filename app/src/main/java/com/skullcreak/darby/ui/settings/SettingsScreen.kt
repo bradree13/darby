@@ -1,5 +1,6 @@
 package com.skullcreak.darby.ui.settings
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -38,10 +39,12 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.skullcreak.darby.BuildConfig
+import com.skullcreak.darby.R
 import com.skullcreak.darby.data.local.AuthMode
 import com.skullcreak.darby.ui.connect.CertificateTrustDialog
 
@@ -302,12 +305,22 @@ fun SettingsScreen(
                     modifier = Modifier.padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Image(
+                            painter = painterResource(id = R.drawable.ic_gotabot_logo),
+                            contentDescription = "Gotabot",
+                            modifier = Modifier.size(22.dp)
+                        )
+                        Text(
+                            text = "About Gotabot",
+                            style = MaterialTheme.typography.titleSmall
+                        )
+                    }
                     Text(
-                        text = "About Darby",
-                        style = MaterialTheme.typography.titleSmall
-                    )
-                    Text(
-                        text = "Version ${BuildConfig.VERSION_NAME} (Android Native Companion for Gotabot)",
+                        text = "Version ${BuildConfig.VERSION_NAME} (Android Companion for Gotabot)",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
