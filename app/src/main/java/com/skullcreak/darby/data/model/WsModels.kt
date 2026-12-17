@@ -43,6 +43,13 @@ data class SecurityApprovalResponse(
 
 @Serializable
 data class ConsensusVote(
+    @SerialName("peer_name") val peerName: String? = null,
+    @SerialName("status") val status: String? = null,
+    @SerialName("critique") val critique: String? = null,
+    @SerialName("avatar_svg") val avatarSvg: String? = null,
+    @SerialName("avatar_bg_color") val avatarBgColor: String? = null,
+    @SerialName("theme_color") val themeColor: String? = null,
+    @SerialName("failover_events") val failoverEvents: List<FailoverEventDto> = emptyList(),
     @SerialName("agent_id") val agentId: String? = null,
     @SerialName("agent_name") val agentName: String = "",
     @SerialName("vote") val vote: String? = null,
@@ -57,15 +64,51 @@ data class ConsensusVote(
     @SerialName("provider") val provider: String? = null,
     @SerialName("model") val model: String? = null
 ) {
+    val displayPeerName: String
+        get() = peerName?.takeIf { it.isNotBlank() }
+            ?: agentName.takeIf { it.isNotBlank() }
+            ?: agentId?.takeIf { it.isNotBlank() }
+            ?: "Peer Agent"
+
+    val dedupeKey: String
+        get() = peerName?.takeIf { it.isNotBlank() }
+            ?: agentId?.takeIf { it.isNotBlank() }
+            ?: agentName
+
+    val isDisagree: Boolean
+        get() {
+            val raw = (status ?: vote ?: stance ?: verdict)?.trim()?.lowercase()
+            return when {
+                raw != null -> raw == "disagree" || raw == "dissent" || raw == "reject" || raw == "no"
+                approved != null -> !approved
+                else -> false
+            }
+        }
+
+    val isAgree: Boolean
+        get() {
+            val raw = (status ?: vote ?: stance ?: verdict)?.trim()?.lowercase()
+            return when {
+                raw != null -> raw == "agree" || raw == "approve" || raw == "approved" || raw == "yes"
+                approved != null -> approved
+                else -> false
+            }
+        }
+
     val displayVote: String
-        get() = vote?.takeIf { it.isNotBlank() }
-            ?: stance?.takeIf { it.isNotBlank() }
-            ?: verdict?.takeIf { it.isNotBlank() }
-            ?: approved?.let { if (it) "Approved" else "Dissent" }
-            ?: "Input"
+        get() = when {
+            isAgree -> "Agree"
+            isDisagree -> "Disagree"
+            else -> status?.takeIf { it.isNotBlank() }
+                ?: vote?.takeIf { it.isNotBlank() }
+                ?: stance?.takeIf { it.isNotBlank() }
+                ?: verdict?.takeIf { it.isNotBlank() }
+                ?: "Input"
+        }
 
     val displayReasoning: String
-        get() = reasoning?.takeIf { it.isNotBlank() }
+        get() = critique?.takeIf { it.isNotBlank() }
+            ?: reasoning?.takeIf { it.isNotBlank() }
             ?: rationale?.takeIf { it.isNotBlank() }
             ?: comment?.takeIf { it.isNotBlank() }
             ?: summary?.takeIf { it.isNotBlank() }

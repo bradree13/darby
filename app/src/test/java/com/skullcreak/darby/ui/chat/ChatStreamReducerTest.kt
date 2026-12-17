@@ -207,4 +207,26 @@ class ChatStreamReducerTest {
         assertEquals("world", ChatViewModel.combineDraftAndSpeech("", "world"))
         assertEquals("Hello", ChatViewModel.combineDraftAndSpeech("Hello", "   "))
     }
+
+    @Test
+    fun consensusFollowUpPromptMatchesWebappFormat() {
+        val critiqueVote = ConsensusVote(
+            peerName = "Max",
+            status = "disagree",
+            critique = "We should add rate limiting first."
+        )
+        val agreeVote = ConsensusVote(
+            peerName = "Max",
+            status = "agree",
+            critique = "Strong plan overall."
+        )
+        assertEquals(
+            "@Ada Please respond directly to Max's critique: \"We should add rate limiting first.\"",
+            ChatViewModel.buildConsensusFollowUpPrompt("Ada", critiqueVote)
+        )
+        assertEquals(
+            "@Ada Please respond directly to Max's feedback: \"Strong plan overall.\"",
+            ChatViewModel.buildConsensusFollowUpPrompt("Ada", agreeVote)
+        )
+    }
 }

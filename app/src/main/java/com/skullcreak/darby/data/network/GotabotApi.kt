@@ -11,6 +11,7 @@ import com.skullcreak.darby.data.model.TeamDto
 import okhttp3.ResponseBody
 import retrofit2.Response
 import retrofit2.http.Body
+import retrofit2.http.DELETE
 import retrofit2.http.GET
 import retrofit2.http.Header
 import retrofit2.http.POST
@@ -52,6 +53,9 @@ interface GotabotApi {
 
     @POST("api/meetings")
     suspend fun createMeeting(@Body request: CreateMeetingRequest): MeetingDto
+
+    @DELETE("api/meetings/{id}")
+    suspend fun deleteMeeting(@Path("id") meetingId: String): Response<ResponseBody>
 
     @GET("api/meetings/{id}/messages")
     suspend fun getMeetingMessages(@Path("id") meetingId: String): List<MeetingMessageDto>

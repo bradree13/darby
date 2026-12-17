@@ -16,17 +16,17 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
-import java.time.LocalDate
-import java.time.format.DateTimeFormatter
-import java.util.Locale
 
 @Composable
 fun NewMeetingDialog(
@@ -35,11 +35,12 @@ fun NewMeetingDialog(
     onCreate: (title: String) -> Unit,
     onDismiss: () -> Unit
 ) {
-    val defaultSuggestion = remember {
-        val dateStr = LocalDate.now().format(DateTimeFormatter.ofPattern("MMM d", Locale.getDefault()))
-        "Check-in — $dateStr"
+    var title by remember { mutableStateOf("") }
+    val focusRequester = remember { FocusRequester() }
+
+    LaunchedEffect(Unit) {
+        focusRequester.requestFocus()
     }
-    var title by remember { mutableStateOf(defaultSuggestion) }
 
     AlertDialog(
         onDismissRequest = { if (!isCreating) onDismiss() },
@@ -56,6 +57,7 @@ fun NewMeetingDialog(
                     value = title,
                     onValueChange = { title = it },
                     label = { Text("Meeting title") },
+                    placeholder = { Text("Enter a meeting title") },
                     singleLine = true,
                     enabled = !isCreating,
                     keyboardOptions = KeyboardOptions(
@@ -69,7 +71,9 @@ fun NewMeetingDialog(
                             }
                         }
                     ),
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .focusRequester(focusRequester)
                 )
             }
         },

@@ -170,11 +170,23 @@ class WsModelsSerializationTest {
         assertEquals("FutureGotabotEvent", (unknown as WsResponse.Unknown).rawType)
 
         val consensusList = WsResponseParser.parseConsensusJson(
-            """[{"agent_name":"Bob","vote":"Approve","reasoning":"Looks solid"}]"""
+            """[
+                {"peer_name":"Bob","status":"agree","critique":"Looks solid","avatar_bg_color":"#e0f2fe"},
+                {"peer_name":"Cara","status":"disagree","critique":"Needs rollback plan"}
+            ]"""
         )
-        assertEquals(1, consensusList.size)
-        assertEquals("Approve", consensusList.first().displayVote)
-        assertEquals("Looks solid", consensusList.first().displayReasoning)
+        assertEquals(2, consensusList.size)
+        assertEquals("Bob", consensusList[0].displayPeerName)
+        assertEquals("Agree", consensusList[0].displayVote)
+        assertTrue(consensusList[0].isAgree)
+        assertFalse(consensusList[0].isDisagree)
+        assertEquals("Looks solid", consensusList[0].displayReasoning)
+
+        assertEquals("Cara", consensusList[1].displayPeerName)
+        assertEquals("Disagree", consensusList[1].displayVote)
+        assertTrue(consensusList[1].isDisagree)
+        assertFalse(consensusList[1].isAgree)
+        assertEquals("Needs rollback plan", consensusList[1].displayReasoning)
 
         assertTrue(WsResponseParser.parseConsensusJson("invalid-json").isEmpty())
         assertNull((WsResponseParser.parse("not json") as WsResponse.Unknown).rawType)

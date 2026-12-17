@@ -29,6 +29,13 @@ class MeetingRepository(
         api.createMeeting(CreateMeetingRequest(teamId = teamId, title = title.trim()))
     }
 
+    suspend fun deleteMeeting(meetingId: String): Result<Unit> = runCatching {
+        val response = api.deleteMeeting(meetingId)
+        if (!response.isSuccessful) {
+            error("Failed to delete meeting (HTTP ${response.code()}).")
+        }
+    }
+
     suspend fun fetchMessages(meetingId: String): Result<List<MeetingMessageDto>> = runCatching {
         api.getMeetingMessages(meetingId)
     }

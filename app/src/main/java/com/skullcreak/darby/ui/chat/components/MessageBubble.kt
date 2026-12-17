@@ -24,6 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.skullcreak.darby.data.model.AgentDto
+import com.skullcreak.darby.data.model.ConsensusVote
 import com.skullcreak.darby.data.model.FailoverEventDto
 import com.skullcreak.darby.ui.chat.ChatTurnUiModel
 import com.skullcreak.darby.ui.common.AgentAvatar
@@ -33,6 +34,8 @@ import com.skullcreak.darby.ui.common.DarbyMarkdown
 fun ChatTurnItem(
     turn: ChatTurnUiModel,
     agentsById: Map<String, AgentDto>,
+    teamAgents: List<AgentDto>,
+    onSubmitConsensus: (ConsensusVote) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val targetAgent = turn.targetAgentId?.let { agentsById[it] }
@@ -167,7 +170,12 @@ fun ChatTurnItem(
                     }
 
                     // Consensus peer votes card
-                    ConsensusCard(votes = turn.consensusVotes)
+                    ConsensusCard(
+                        votes = turn.consensusVotes,
+                        respondingAgentName = agentDisplayName,
+                        teamAgents = teamAgents,
+                        onSubmitToConversation = onSubmitConsensus
+                    )
 
                     // Subtle provider / model footer
                     val modelMeta = listOfNotNull(

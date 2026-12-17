@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.skullcreak.darby.data.model.CommandApprovalResponse
+import com.skullcreak.darby.data.model.ConsensusVote
 import com.skullcreak.darby.data.model.MeetingDto
 import com.skullcreak.darby.data.model.SecurityApprovalResponse
 import com.skullcreak.darby.data.model.WsRequest
@@ -162,7 +163,40 @@ class ChatViewModel(
         val state = _uiState.value
         val prompt = state.draftText.trim()
         if (prompt.isEmpty()) return
+        sendPrompt(
+            prompt = prompt,
+            targetAgentId = state.selectedTargetAgentId,
+            clearDraft = true
+        )
+    }
 
+    fun submitConsensusToConversation(
+        turn: ChatTurnUiModel,
+        vote: ConsensusVote
+    ) {
+        val agentsById = _uiState.value.teamAgents.associateBy { it.id }
+        val originalAgent = turn.agentId?.let { agentsById[it] }
+            ?: turn.targetAgentId?.let { agentsById[it] }
+        val originalAgentName = turn.agentName?.takeIf { it.isNotBlank() }
+            ?: originalAgent?.name
+            ?: "Agent"
+        val prompt = buildConsensusFollowUpPrompt(
+            originalAgentName = originalAgentName,
+            vote = vote
+        )
+        sendPrompt(
+            prompt = prompt,
+            targetAgentId = turn.agentId ?: turn.targetAgentId,
+            clearDraft = false
+        )
+    }
+
+    private fun sendPrompt(
+        prompt: String,
+        targetAgentId: String?,
+        clearDraft: Boolean
+    ) {
+        val state = _uiState.value
         if (state.wsStatus !is WsConnectionStatus.Connected) {
             _snackbarMessages.tryEmit("Reconnecting to Gotabot — please try sending in a moment.")
             meetingRepository.reconnectWebSocket()
@@ -175,20 +209,24 @@ class ChatViewModel(
             teamId = teamId,
             prompt = prompt,
             voiceMode = false,
-            targetAgentId = state.selectedTargetAgentId,
+            targetAgentId = targetAgentId,
             messageId = messageId
         )
 
         val sent = meetingRepository.sendPrompt(request)
         if (sent) {
-            draftBeforeVoice = null
+            if (clearDraft) {
+                draftBeforeVoice = null
+            }
             _uiState.update { current ->
-                ChatStreamReducer.appendOutgoingTurn(
+                val savedDraft = current.draftText
+                val next = ChatStreamReducer.appendOutgoingTurn(
                     state = current,
                     messageId = messageId,
                     prompt = prompt,
-                    targetAgentId = current.selectedTargetAgentId
+                    targetAgentId = targetAgentId
                 )
+                if (clearDraft) next else next.copy(draftText = savedDraft)
             }
         } else {
             _snackbarMessages.tryEmit("Failed to send message. Reconnecting…")
@@ -234,6 +272,15 @@ class ChatViewModel(
     }
 
     companion object {
+        internal fun buildConsensusFollowUpPrompt(
+            originalAgentName: String,
+            vote: ConsensusVote
+        ): String {
+            val peerName = vote.displayPeerName
+            val kind = if (vote.isDisagree) "critique" else "feedback"
+            return "@$originalAgentName Please respond directly to $peerName's $kind: \"${vote.displayReasoning}\""
+        }
+
         internal fun combineDraftAndSpeech(prefix: String, spoken: String): String {
             val cleanSpoken = spoken.trim()
             if (cleanSpoken.isEmpty()) return prefix

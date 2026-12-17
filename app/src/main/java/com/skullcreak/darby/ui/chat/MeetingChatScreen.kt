@@ -406,7 +406,11 @@ fun MeetingChatScreen(
                                 items(uiState.turns, key = { it.id }) { turn ->
                                     ChatTurnItem(
                                         turn = turn,
-                                        agentsById = agentsById
+                                        agentsById = agentsById,
+                                        teamAgents = uiState.teamAgents,
+                                        onSubmitConsensus = { vote ->
+                                            viewModel.submitConsensusToConversation(turn, vote)
+                                        }
                                     )
                                 }
                             }

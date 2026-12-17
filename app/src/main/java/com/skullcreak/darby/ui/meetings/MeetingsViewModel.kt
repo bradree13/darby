@@ -17,6 +17,7 @@ data class MeetingsUiState(
     val isLoading: Boolean = false,
     val isRefreshing: Boolean = false,
     val isCreating: Boolean = false,
+    val isDeleting: Boolean = false,
     val errorMessage: String? = null
 )
 
@@ -100,6 +101,35 @@ class MeetingsViewModel(
                         it.copy(
                             isCreating = false,
                             errorMessage = err.localizedMessage ?: "Could not create meeting."
+                        )
+                    }
+                }
+            )
+        }
+    }
+
+    fun deleteMeeting(
+        meetingId: String,
+        onDeleted: () -> Unit = {}
+    ) {
+        viewModelScope.launch {
+            _uiState.update { it.copy(isDeleting = true, errorMessage = null) }
+            meetingRepository.deleteMeeting(meetingId).fold(
+                onSuccess = {
+                    _uiState.update { state ->
+                        state.copy(
+                            meetings = state.meetings.filterNot { it.id == meetingId },
+                            isDeleting = false,
+                            errorMessage = null
+                        )
+                    }
+                    onDeleted()
+                },
+                onFailure = { err ->
+                    _uiState.update {
+                        it.copy(
+                            isDeleting = false,
+                            errorMessage = err.localizedMessage ?: "Could not delete meeting."
                         )
                     }
                 }

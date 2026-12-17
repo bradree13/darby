@@ -180,9 +180,9 @@ object ChatStreamReducer {
                 if (!matchesMeeting(frame.meetingId, activeMeetingId)) return state
                 updateTurn(state, frame.messageId) { turn ->
                     val incoming = frame.vote
-                    val key = incoming.agentId ?: incoming.agentName
+                    val key = incoming.dedupeKey
                     val existingIdx = turn.consensusVotes.indexOfFirst {
-                        (it.agentId ?: it.agentName) == key
+                        it.dedupeKey.equals(key, ignoreCase = true)
                     }
                     val updated = if (existingIdx >= 0) {
                         turn.consensusVotes.toMutableList().apply { set(existingIdx, incoming) }
